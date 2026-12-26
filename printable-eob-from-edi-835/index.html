@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Generate Clean Printable EOB Sheets from EDI 835 Offline — Clear835</title>
+  <link rel="canonical" href="https://clear835.deepfundai.com/printable-eob-from-edi-835/">
+  <meta name="description" content="Turn raw X12 835 ERA remittance files into clean single-claim or batch printable Explanation of Benefits (EOB) PDF sheets locally in your browser without uploading PHI.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Cpath d='M8 16.5l5 5 11-11' fill='none' stroke='%2310b981' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../landing.css">
+</head>
+<body>
+  <div class="guide-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">C8</span>
+        <div class="brand-text">
+          <span class="brand-name">Clear835</span>
+          <span class="brand-sub">Printable EOB Generator</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="topbar-nav-link" href="../?sample=standard-era&amp;tab=claims">Open Claims &amp; EOB &rarr;</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="guide-hero">
+        <span class="guide-kicker">Single-Claim &amp; Batch EOB Print · Zero PHI Server Upload</span>
+        <h1>Print Clean Single-Claim or Batch EOB Sheets from Raw EDI 835 Files</h1>
+        <p class="guide-lead">Secondary payers, workers' compensation adjusters, and patient billing disputes often require a readable Explanation of Benefits (EOB) rather than raw X12 segments. Clear835 formats individual claim EOBs or full-batch remittance sheets cleanly for browser print-to-PDF with zero cloud upload.</p>
+        <div class="guide-cta-row">
+          <a class="guide-btn-primary" href="../?sample=standard-era&amp;tab=claims">Try Live EOB View (Sample 1)</a>
+          <a class="guide-btn-outline" href="../edi-835-to-quickbooks-csv/">Need QuickBooks CSV Instead?</a>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h2>What Each Printable EOB Sheet Includes</h2>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <h3>Claim &amp; Payer Header</h3>
+            <p>Displays Payer, Payee, EFT Trace Number, Effective Date, Claim Control #, Patient Name, Member ID, and Adjudication Status.</p>
+          </article>
+          <article class="guide-card">
+            <h3>Service-Line Breakdown</h3>
+            <p>Lists every <code>SVC</code> CPT/modifier line with Date of Service, Billed, Allowed, Paid, Patient Responsibility, and plain-English CARC/RARC explanations.</p>
+          </article>
+          <article class="guide-card">
+            <h3>Single-Patient Privacy Isolation</h3>
+            <p>Use <strong>Print EOB</strong> on any individual claim row to produce a clean single-patient PDF without exposing other patients from the same multi-claim <code>.835</code> batch.</p>
+          </article>
+        </div>
+      </section>
+
+      <nav class="guides-strip" aria-label="Related Clear835 Guides">
+        <span class="guides-label">More Offline 835 Guides:</span>
+        <a href="../">835 Workbench</a>
+        <a href="../carc-rarc-code-lookup/">CARC / RARC Lookup</a>
+        <a href="../edi-835-to-quickbooks-csv/">835 to QuickBooks CSV</a>
+        <a href="../edi-835-plb-provider-adjustment-decoder/">PLB Segment Decoder</a>
+        <a href="../hipaa-offline-era-viewer/">HIPAA Zero-Upload Proof</a>
+        <a href="../835-837-reconciliation-crosswalk/">835 + 837 Crosswalk</a>
+        <a href="https://claim1500.deepfundai.com/" rel="noopener noreferrer">Claim1500 (837P &rarr; CMS-1500 PDF)</a>
+      </nav>
+    </main>
+
+    <footer class="site-footer">
+      <p class="legal-line">100% Client-Side Generic X12 Format Parser · Zero Upload · Not a HIPAA Business Associate / No BAA or Medical/Legal Advice.</p>
+      <p class="footer-meta">Clear835 Free Preview · Contact: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a> · Zero Cookies · Zero Telemetry</p>
+    </footer>
+  </div>
+</body>
+</html>

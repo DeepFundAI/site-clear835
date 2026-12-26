@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Convert EDI 835 to QuickBooks &amp; Excel CSV Offline — Clear835</title>
+  <link rel="canonical" href="https://clear835.deepfundai.com/edi-835-to-quickbooks-csv/">
+  <meta name="description" content="Convert ANSI X12 835 ERA remittance files into QuickBooks-ready and Excel CSV spreadsheets locally in browser RAM. Exact-cent BPR02 EFT match, UTF-8 BOM, and formula-injection defense.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Cpath d='M8 16.5l5 5 11-11' fill='none' stroke='%2310b981' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../landing.css">
+</head>
+<body>
+  <div class="guide-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">C8</span>
+        <div class="brand-text">
+          <span class="brand-name">Clear835</span>
+          <span class="brand-sub">EDI 835 to QuickBooks CSV</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="topbar-nav-link" href="../?sample=plb-eft-reconcile">Launch 835 Converter &rarr;</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="guide-hero">
+        <span class="guide-kicker">Zero Upload · Exact-Cent EFT Tie-Out</span>
+        <h1>Convert X12 835 ERA Files to QuickBooks &amp; Excel CSV Locally</h1>
+        <p class="guide-lead">QuickBooks does not import raw <code>.835</code> Electronic Remittance Advice files natively. Clear835 parses single or multi-ERA batches strictly in browser memory, ties every claim and <code>PLB</code> adjustment to the exact bank deposit (<code>BPR02</code>), and exports clean UTF-8 BOM CSVs ready for bookkeeping.</p>
+        <div class="guide-cta-row">
+          <a class="guide-btn-primary" href="../?sample=plb-eft-reconcile">Open Sample 835 &rarr; Export QuickBooks CSV</a>
+          <a class="guide-btn-outline" href="../?sample=all">Load All 4 Samples (Multi-Payer Merge)</a>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h2>Why Bookkeepers Trust Clear835 QuickBooks Exports</h2>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <h3>Sum(Net EFT Impact) === BPR02</h3>
+            <p>Every claim payment row and every provider-level <code>PLB</code> recoupment or <code>L6</code> interest row is signed so the CSV's <code>Net EFT Impact (USD)</code> column totals to the exact penny on your bank statement.</p>
+          </article>
+          <article class="guide-card">
+            <h3>Integer-Cent Arithmetic</h3>
+            <p>No floating-point <code>$0.01</code> rounding drift across 200-claim remittances. Every dollar figure is parsed and summed as exact integer cents before formatting.</p>
+          </article>
+          <article class="guide-card">
+            <h3>Excel Formula-Injection Guard</h3>
+            <p>UTF-8 BOM ensures clean Excel opening on Windows and Mac, while text cells starting with <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code> are safely neutralized.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h2>Columns Included in the QuickBooks Reconciliation CSV</h2>
+        <p>Each exported spreadsheet contains 14 structured bookkeeping columns: <code>Effective Date</code>, <code>EFT / Check Trace</code>, <code>Payer Name</code>, <code>Entry Type</code>, <code>Claim / Reference ID</code>, <code>Patient / Provider Entity</code>, <code>Status / PLB Reason</code>, <code>Billed (USD)</code>, <code>Net EFT Impact (USD)</code>, <code>Patient Resp (USD)</code>, <code>CO-45 Write-Off (USD)</code>, <code>Other Adj (USD)</code>, <code>CARC / Memo</code>, and <code>Source File</code>.</p>
+      </section>
+
+      <nav class="guides-strip" aria-label="Related Clear835 Guides">
+        <span class="guides-label">More Offline 835 Guides:</span>
+        <a href="../">835 Workbench</a>
+        <a href="../carc-rarc-code-lookup/">CARC / RARC Lookup</a>
+        <a href="../edi-835-plb-provider-adjustment-decoder/">PLB Segment Decoder</a>
+        <a href="../hipaa-offline-era-viewer/">HIPAA Zero-Upload Proof</a>
+        <a href="../835-837-reconciliation-crosswalk/">835 + 837 Crosswalk</a>
+        <a href="../printable-eob-from-edi-835/">Printable EOB Sheets</a>
+        <a href="https://claim1500.deepfundai.com/" rel="noopener noreferrer">Claim1500 (837P &rarr; CMS-1500 PDF)</a>
+      </nav>
+    </main>
+
+    <footer class="site-footer">
+      <p class="legal-line">100% Client-Side Generic X12 Format Parser · Zero Upload · Not a HIPAA Business Associate / No BAA or Medical/Legal Advice.</p>
+      <p class="footer-meta">Clear835 Free Preview · Contact: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a> · Zero Cookies · Zero Telemetry</p>
+    </footer>
+  </div>
+</body>
+</html>

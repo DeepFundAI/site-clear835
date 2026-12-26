@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>EDI 835 PLB Segment Decoder &amp; Bank Deposit Variance Fixer — Clear835</title>
+  <link rel="canonical" href="https://clear835.deepfundai.com/edi-835-plb-provider-adjustment-decoder/">
+  <meta name="description" content="Understand X12 835 PLB provider-level adjustments (WO, FB, CS, L6, IR) and BPR03=D debit reversals. Reconcile Sum(CLP04) minus Sum(PLB) = BPR02 to the exact cent offline.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Cpath d='M8 16.5l5 5 11-11' fill='none' stroke='%2310b981' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../landing.css">
+</head>
+<body>
+  <div class="guide-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">C8</span>
+        <div class="brand-text">
+          <span class="brand-name">Clear835</span>
+          <span class="brand-sub">PLB Provider-Level Adjustment Decoder</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="topbar-nav-link" href="../?sample=plb-eft-reconcile">Open PLB Audit &rarr;</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="guide-hero">
+        <span class="guide-kicker">Sum(CLP04) &minus; Sum(PLB) = BPR02</span>
+        <h1>Decode 835 PLB Segments &amp; Solve Mysterious EFT Bank Variances</h1>
+        <p class="guide-lead">When your clinic's bank deposit (<code>BPR02</code>) is lower or higher than the sum of claim payments (<code>CLP04</code>), the culprit is almost always a <code>PLB</code> Provider-Level Adjustment at the bottom of the <code>.835</code> file. In X12 835 syntax, <strong>positive PLB amounts subtract from your EFT</strong> and <strong>negative PLB amounts add to your EFT</strong>.</p>
+        <div class="guide-cta-row">
+          <a class="guide-btn-primary" href="../?sample=plb-eft-reconcile">Inspect 5-Line PLB Sample</a>
+          <a class="guide-btn-outline" href="../?sample=debit-takeback-era">Inspect BPR03=D Debit Takeback Sample</a>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h2>Real X12 835 PLB Sign-Direction Example</h2>
+        <pre class="code-sample-box">PLB*1999999991*20261231*WO:PRIOR-CLM-8810*145.00*FB:FWD-2026Q3*32.50*L6:INT-202612*-11.40~</pre>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <h3>WO (+145.00 &rarr; &minus;$145.00 EFT)</h3>
+            <p>Overpayment Recovery: payer recouped $145.00 from a prior claim out of today's remittance deposit.</p>
+          </article>
+          <article class="guide-card">
+            <h3>FB (+32.50 &rarr; &minus;$32.50 EFT)</h3>
+            <p>Forwarding Balance: negative balance carried forward from an earlier remittance check.</p>
+          </article>
+          <article class="guide-card">
+            <h3>L6 (&minus;11.40 &rarr; +$11.40 EFT)</h3>
+            <p>Prompt-Pay Interest Owed: negative PLB amount increases your net EFT bank deposit by $11.40.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h2>Handles BPR03=D Debit Reversals &amp; BPR01=H $0.00 Notices</h2>
+        <p>Clear835 natively flips sign direction on <code>BPR03=D</code> takeback files (when recoupments exceed claim payments) and verifies zero-dollar notification-only remittances (<code>BPR01=H</code>) down to a single <code>$0.01</code> discrepancy.</p>
+      </section>
+
+      <nav class="guides-strip" aria-label="Related Clear835 Guides">
+        <span class="guides-label">More Offline 835 Guides:</span>
+        <a href="../">835 Workbench</a>
+        <a href="../carc-rarc-code-lookup/">CARC / RARC Lookup</a>
+        <a href="../edi-835-to-quickbooks-csv/">835 to QuickBooks CSV</a>
+        <a href="../hipaa-offline-era-viewer/">HIPAA Zero-Upload Proof</a>
+        <a href="../835-837-reconciliation-crosswalk/">835 + 837 Crosswalk</a>
+        <a href="../printable-eob-from-edi-835/">Printable EOB Sheets</a>
+        <a href="https://claim1500.deepfundai.com/" rel="noopener noreferrer">Claim1500 (837P &rarr; CMS-1500 PDF)</a>
+      </nav>
+    </main>
+
+    <footer class="site-footer">
+      <p class="legal-line">100% Client-Side Generic X12 Format Parser · Zero Upload · Not a HIPAA Business Associate / No BAA or Medical/Legal Advice.</p>
+      <p class="footer-meta">Clear835 Free Preview · Contact: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a> · Zero Cookies · Zero Telemetry</p>
+    </footer>
+  </div>
+</body>
+</html>

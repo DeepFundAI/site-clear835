@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Clear835 — 100% Offline HIPAA-Safe X12 835/837 ERA &amp; PLB/EFT Reconciliation</title>
+  <link rel="canonical" href="https://clear835.deepfundai.com/">
+  <meta name="description" content="Parse X12 835 ERA remittances and 837 claim summaries 100% locally in your browser with connect-src 'none'. Exact-cent PLB/EFT reconciliation, CARC/RARC denial triage, and QuickBooks CSV export.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Cpath d='M8 16.5l5 5 11-11' fill='none' stroke='%2310b981' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">C8</span>
+        <div class="brand-text">
+          <span class="brand-name">Clear835</span>
+          <span class="brand-sub">Offline X12 835/837 Workbench</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="offlineProofBtn" class="lock-pill" type="button">
+          <span class="lock-dot" aria-hidden="true"></span>
+          <span>Offline Locked · connect-src 'none'</span>
+        </button>
+        <button id="pricingBtn" class="btn-outline" type="button">Lifetime $19.90</button>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      <section class="intake-panel" aria-label="EDI File Intake and Synthetic Samples">
+        <div class="intake-head">
+          <div>
+            <h1>Offline X12 835 ERA &amp; PLB/EFT Reconciliation</h1>
+            <p class="subtitle">Zero upload, zero cookies, integer-cent math. Verify <code>Sum(CLP04) &minus; Sum(PLB) = BPR02</code> and separate CO-45 write-offs from actionable denials locally in RAM.</p>
+          </div>
+          <span class="zero-phi-badge">100% Synthetic Zero-PHI Demo Ready</span>
+        </div>
+
+        <div id="dropZone" class="drop-zone" role="region" aria-label="Drop X12 EDI files">
+          <input id="fileInput" type="file" multiple accept=".835,.837,.edi,.x12,.txt,.era" hidden>
+          <div class="drop-copy">
+            <strong>Drop one or more <code>.835</code> / <code>.837</code> / <code>.edi</code> files here to merge &amp; reconcile locally</strong>
+            <span>Processed strictly inside browser memory — <code>connect-src 'none'</code> blocks all outbound network requests.</span>
+          </div>
+          <div class="drop-actions">
+            <button id="browseBtn" class="btn-primary" type="button">Choose EDI Files</button>
+            <button id="clearBtn" class="btn-ghost" type="button">Clear Workspace</button>
+          </div>
+        </div>
+
+        <div class="sample-bar">
+          <span class="sample-label">Load 100% Synthetic Zero-PHI Samples:</span>
+          <div id="sampleButtons" class="sample-buttons"></div>
+          <button id="loadAllSamplesBtn" class="btn-sample btn-sample-all" type="button">Load All 4 (Batch Merge)</button>
+        </div>
+
+        <div id="fileChips" class="file-chips" hidden></div>
+      </section>
+
+      <section id="alertsContainer" class="alerts-stack" hidden aria-live="polite"></section>
+
+      <section id="emptyState" class="empty-card" hidden>
+        <h2>Workspace Cleared — Ready for Local X12 835 / 837 Files</h2>
+        <p>Drop your clinic's <code>.835</code> ERA files above (multi-file merge supported) or click any synthetic zero-PHI sample button to inspect PLB/EFT cent reconciliation and CARC/RARC denial triage.</p>
+      </section>
+
+      <section id="reconcileSection" class="reconcile-section">
+        <div id="reconcileBanner" class="reconcile-banner"></div>
+        <div id="kpiGrid" class="kpi-grid"></div>
+        <div class="export-bar">
+          <div class="export-buttons">
+            <button id="exportQbBtn" class="btn-primary" type="button">Download QuickBooks CSV</button>
+            <button id="exportDenialsBtn" class="btn-secondary" type="button">Download Denials Appeal CSV</button>
+            <button id="printBatchBtn" class="btn-outline" type="button">Print Batch EOB</button>
+          </div>
+          <span id="exportMeta" class="export-meta">UTF-8 BOM · Formula-Injection Protected (= + - @ escaped)</span>
+        </div>
+      </section>
+
+      <section id="workbenchSection" class="workbench-section">
+        <div class="tabs-bar" role="tablist" aria-label="Reconciliation Views">
+          <button class="tab-btn is-active" data-tab="reconcile" role="tab" aria-selected="true" type="button">PLB &amp; EFT Audit</button>
+          <button class="tab-btn" data-tab="denials" role="tab" aria-selected="false" type="button">Denials Triage</button>
+          <button class="tab-btn" data-tab="claims" role="tab" aria-selected="false" type="button">Claims &amp; EOB</button>
+          <button class="tab-btn" data-tab="codes" role="tab" aria-selected="false" type="button">CARC / RARC / PLB Lookup</button>
+        </div>
+
+        <div id="panelReconcile" class="tab-panel" role="tabpanel"></div>
+        <div id="panelDenials" class="tab-panel" role="tabpanel" hidden></div>
+        <div id="panelClaims" class="tab-panel" role="tabpanel" hidden></div>
+        <div id="panelCodes" class="tab-panel" role="tabpanel" hidden></div>
+      </section>
+
+      <nav class="guides-strip" aria-label="Offline X12 835 Guides and Tools">
+        <span class="guides-label">Offline 835 Guides &amp; Workflows:</span>
+        <a href="./carc-rarc-code-lookup/">CARC / RARC Lookup</a>
+        <a href="./edi-835-to-quickbooks-csv/">835 to QuickBooks CSV</a>
+        <a href="./edi-835-plb-provider-adjustment-decoder/">PLB Segment Decoder</a>
+        <a href="./hipaa-offline-era-viewer/">HIPAA Zero-Upload Proof</a>
+        <a href="./835-837-reconciliation-crosswalk/">835 + 837 Crosswalk</a>
+        <a href="./printable-eob-from-edi-835/">Printable EOB Sheets</a>
+        <a href="https://claim1500.deepfundai.com/" rel="noopener noreferrer">Claim1500 (837P &rarr; CMS-1500 PDF)</a>
+      </nav>
+    </main>
+
+    <footer class="site-footer">
+      <p class="legal-line">100% Client-Side Generic X12 Format Parser · Zero Upload · Not a HIPAA Business Associate / No BAA or Medical/Legal Advice.</p>
+      <p class="footer-meta">Clear835 Free Preview · Contact: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a> · Zero Cookies · Zero Telemetry</p>
+    </footer>
+  </div>
+
+  <div id="offlineModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="offlineModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="offlineModalTitle">Offline Security Proof (Zero-Upload Architecture)</h2>
+        <button class="modal-close" data-close="offlineModal" type="button" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body" id="offlineModalBody"></div>
+    </div>
+  </div>
+
+  <div id="pricingModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pricingModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="pricingModalTitle">Clear835 Lifetime License (Free Preview)</h2>
+        <button class="modal-close" data-close="pricingModal" type="button" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body" id="pricingModalBody"></div>
+    </div>
+  </div>
+
+  <section id="printSheet" class="print-sheet" aria-hidden="true"></section>
+
+  <script src="./checkout-config.js"></script>
+  <script type="module" src="./src/app.mjs"></script>
+</body>
+</html>

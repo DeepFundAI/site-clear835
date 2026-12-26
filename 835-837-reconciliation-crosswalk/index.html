@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>X12 835 &amp; 837P Claim Reconciliation Crosswalk Offline — Clear835</title>
+  <link rel="canonical" href="https://clear835.deepfundai.com/835-837-reconciliation-crosswalk/">
+  <meta name="description" content="Drop X12 835 ERA remittance files alongside X12 837P/837I claim batches in one local browser workspace. Inspect total billed vs. paid, isolate payer denials, and convert 837P to CMS-1500 PDFs.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Cpath d='M8 16.5l5 5 11-11' fill='none' stroke='%2310b981' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../landing.css">
+</head>
+<body>
+  <div class="guide-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">C8</span>
+        <div class="brand-text">
+          <span class="brand-name">Clear835</span>
+          <span class="brand-sub">835 + 837 Offline Crosswalk</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="topbar-nav-link" href="../?sample=all">Open Multi-File Workbench &rarr;</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="guide-hero">
+        <span class="guide-kicker">Multi-File Local Batch Merge · 835 + 837P/837I</span>
+        <h1>Audit X12 835 Remittances Alongside 837 Claim Submissions Offline</h1>
+        <p class="guide-lead">Drop both <code>.835</code> remittance files and <code>.837</code> claim submission batches into Clear835 at once. Clear835 summarizes <code>837P</code> / <code>837I</code> claim counts, service lines, and billed totals while tying every <code>835</code> payer deposit back to <code>BPR02</code> to the exact penny.</p>
+        <div class="guide-cta-row">
+          <a class="guide-btn-primary" href="../?sample=all">Load All 4 Synthetic ERAs (Payer Summary)</a>
+          <a class="guide-btn-outline" href="https://claim1500.deepfundai.com/" rel="noopener noreferrer">Open Claim1500 (837P &rarr; CMS-1500 PDF &amp; Scrubber)</a>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h2>Two Offline Tools for the Complete Small-Clinic Billing Loop</h2>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <h3>Before Submission: Claim1500 (837P)</h3>
+            <p>Scrub <code>005010X222A1</code> 837P batches for NPI Luhn errors, <code>CLM02</code> charge mismatches, and broken ICD-10 pointers — and print millimeter-aligned CMS-1500 (02/12) red-form or digital PDFs.</p>
+          </article>
+          <article class="guide-card">
+            <h3>After Payment: Clear835 (835 ERA)</h3>
+            <p>Merge multiple payer ERAs locally, audit <code>PLB</code> recoupments and <code>BPR03=D</code> takebacks, triage CARC/RARC denials, and export QuickBooks reconciliation CSVs.</p>
+          </article>
+        </div>
+      </section>
+
+      <nav class="guides-strip" aria-label="Related Clear835 Guides">
+        <span class="guides-label">More Offline 835 Guides:</span>
+        <a href="../">835 Workbench</a>
+        <a href="../carc-rarc-code-lookup/">CARC / RARC Lookup</a>
+        <a href="../edi-835-to-quickbooks-csv/">835 to QuickBooks CSV</a>
+        <a href="../edi-835-plb-provider-adjustment-decoder/">PLB Segment Decoder</a>
+        <a href="../hipaa-offline-era-viewer/">HIPAA Zero-Upload Proof</a>
+        <a href="../printable-eob-from-edi-835/">Printable EOB Sheets</a>
+        <a href="https://claim1500.deepfundai.com/" rel="noopener noreferrer">Claim1500 (837P &rarr; CMS-1500 PDF)</a>
+      </nav>
+    </main>
+
+    <footer class="site-footer">
+      <p class="legal-line">100% Client-Side Generic X12 Format Parser · Zero Upload · Not a HIPAA Business Associate / No BAA or Medical/Legal Advice.</p>
+      <p class="footer-meta">Clear835 Free Preview · Contact: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a> · Zero Cookies · Zero Telemetry</p>
+    </footer>
+  </div>
+</body>
+</html>

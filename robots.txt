@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://clear835.deepfundai.com/sitemap.xml
