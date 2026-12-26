@@ -207,33 +207,20 @@ function renderModals() {
     </ul>
     <p class="legal-line">${esc(cfg.legalDisclaimer)}</p>`;
 
-  const p = cfg.plannedLifetimePricing;
   dom.pricingModalBody.innerHTML = `
-    <p><strong>Clear835 Free Preview:</strong> Full offline PLB/EFT reconciliation, CARC/RARC denial triage, and QuickBooks CSV exports are open now in your browser at $0. One-time lifetime license checkout is opening soon.</p>
-    <div class="plan-grid">
-      <div class="plan-box">
-        <strong>Solo Lifetime</strong>
-        <div class="plan-price">$${p.soloLifetimeUsd.toFixed(2)}</div>
-        <span class="sub-note">One-time payment · No subscription</span>
-        <ul class="plan-list">
-          <li>100% offline X12 835/837 workbench</li>
-          <li>Exact-cent PLB/EFT reconciliation</li>
-          <li>QuickBooks &amp; Denials Appeal CSV</li>
-        </ul>
-      </div>
-      <div class="plan-box is-featured">
-        <strong>Clinic Lifetime</strong>
-        <div class="plan-price">$${p.clinicLifetimeUsd.toFixed(2)}</div>
-        <span class="sub-note">One-time payment · Multi-file batch merge</span>
-        <ul class="plan-list">
-          <li>Unlimited multi-ERA batch merging</li>
-          <li>Clean single &amp; batch EOB print packs</li>
-          <li>Multi-workstation clinic license</li>
-        </ul>
-      </div>
+    <p><strong>Clear835 Free Preview ($0):</strong> Full offline X12 835/837 reconciliation, PLB/EFT verification, CARC/RARC denial triage, and QuickBooks CSV exports are open now inside your browser.</p>
+    <div class="plan-box is-featured">
+      <strong>Free Preview — Active Now</strong>
+      <div class="plan-price">$0</div>
+      <span class="sub-note">100% browser-local · No account · No payment required</span>
+      <ul class="plan-list">
+        <li>Offline X12 835 ERA &amp; 837 batch parsing (<code>connect-src 'none'</code>)</li>
+        <li>Exact-cent PLB/EFT reconciliation &amp; multi-file batch merging</li>
+        <li>CARC/RARC denial triage, QuickBooks CSV &amp; clean printable EOBs</li>
+      </ul>
     </div>
-    <button class="btn-primary" type="button" disabled>Free Preview Open Now · One-Time Lifetime Checkout Opening Soon</button>
-    <p class="sub-note">${esc(p.competitorAnchorNote || '')} Support: ${esc(cfg.supportEmail)}</p>`;
+    <button class="btn-primary" data-close="pricingModal" type="button">Continue in Free Preview ($0)</button>
+    <p class="sub-note">Paid checkout is disabled during Free Preview — zero payment links or charges apply. Support: ${esc(cfg.supportEmail)}</p>`;
 }
 
 function triggerPrint(claimIndex = null) {

@@ -5,9 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <title>Clear835 — 100% Offline HIPAA-Safe X12 835/837 ERA &amp; PLB/EFT Reconciliation</title>
+  <title>Clear835 — Offline X12 835 ERA &amp; PLB/EFT Reconciliation Tool</title>
   <link rel="canonical" href="https://clear835.deepfundai.com/">
-  <meta name="description" content="Parse X12 835 ERA remittances and 837 claim summaries 100% locally in your browser with connect-src 'none'. Exact-cent PLB/EFT reconciliation, CARC/RARC denial triage, and QuickBooks CSV export.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Clear835 — Offline X12 835 ERA &amp; PLB/EFT Reconciliation Tool">
+  <meta property="og:description" content="Parse X12 835 ERA remittances and 837 claim batches locally in browser RAM with connect-src &#x27;none&#x27;. Reconcile PLB/EFT, triage CARC/RARC denials, export CSV.">
+  <meta property="og:url" content="https://clear835.deepfundai.com/">
+  <meta property="og:image" content="https://clear835.deepfundai.com/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Clear835 — Offline X12 835 ERA &amp; PLB/EFT Reconciliation Tool">
+  <meta name="twitter:description" content="Parse X12 835 ERA remittances and 837 claim batches locally in browser RAM with connect-src &#x27;none&#x27;. Reconcile PLB/EFT, triage CARC/RARC denials, export CSV.">
+  <meta name="twitter:image" content="https://clear835.deepfundai.com/og-cover.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Clear835","url":"https://clear835.deepfundai.com/","image":"https://clear835.deepfundai.com/og-cover.jpg","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"Parse X12 835 ERA remittances and 837 claim batches locally in browser RAM with connect-src 'none'. Reconcile PLB/EFT, triage CARC/RARC denials, export CSV.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <meta name="description" content="Parse X12 835 ERA remittances and 837 claim batches locally in browser RAM with connect-src &#x27;none&#x27;. Reconcile PLB/EFT, triage CARC/RARC denials, export CSV.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Cpath d='M8 16.5l5 5 11-11' fill='none' stroke='%2310b981' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -26,7 +36,7 @@
           <span class="lock-dot" aria-hidden="true"></span>
           <span>Offline Locked · connect-src 'none'</span>
         </button>
-        <button id="pricingBtn" class="btn-outline" type="button">Lifetime $19.90</button>
+        <button id="pricingBtn" class="btn-outline" type="button">Free Preview · $0</button>
       </div>
     </header>
 
@@ -126,7 +136,7 @@
   <div id="pricingModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pricingModalTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <h2 id="pricingModalTitle">Clear835 Lifetime License (Free Preview)</h2>
+        <h2 id="pricingModalTitle">Clear835 Free Preview ($0 Local Access)</h2>
         <button class="modal-close" data-close="pricingModal" type="button" aria-label="Close dialog">&times;</button>
       </div>
       <div class="modal-body" id="pricingModalBody"></div>
