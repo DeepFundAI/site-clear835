@@ -24,8 +24,8 @@ import {
   consumeUnlockHashAndVerify
 } from './offline-license.mjs';
 import {
-  isClear835CheckoutEnabled, getMaxFreeFiles, countRealFiles,
-  evaluateClear835IntakeGate, evaluateClear835BatchPrintGate
+  isClear835CheckoutEnabled, getMaxFreeFiles, getMaxFreeClaims, countRealFiles,
+  evaluateClear835IntakeGate, evaluateClear835BatchPrintGate, evaluateClear835CsvExportGate
 } from './license-gate.mjs';
 
 const cfg = window.CLEAR835_CHECKOUT_CONFIG || {
@@ -188,7 +188,22 @@ function renderValueBarNode(node, headline, detail) {
   node.appendChild(makeEl('div', { className: 'value-bar-actions' }, actions));
 }
 
+function hydrateInlinePricing() {
+  const pricing = cfg.plannedLifetimePricing || {};
+  const soloBtn = document.getElementById('inlineBuySoloBtn');
+  if (soloBtn && pricing.soloCheckoutUrl) {
+    const href = buildAttributedCheckoutUrl(pricing.soloCheckoutUrl, state.attribution);
+    if (href) soloBtn.setAttribute('href', href);
+  }
+  const clinicBtn = document.getElementById('inlineBuyClinicBtn');
+  if (clinicBtn && pricing.clinicCheckoutUrl) {
+    const href = buildAttributedCheckoutUrl(pricing.clinicCheckoutUrl, state.attribution);
+    if (href) clinicBtn.setAttribute('href', href);
+  }
+}
+
 function renderValueBars() {
+  hydrateInlinePricing();
   if (!state.batch || !state.triage || state.batch.remitCount === 0) {
     renderValueBarNode(dom.valueBarExport, '', '');
     return;
@@ -398,7 +413,7 @@ function renderPricingModalBody() {
     ]));
   } else {
     body.appendChild(makeEl('p', {
-      text: `Free tier includes 1 real EDI file per session plus all 4 synthetic zero-PHI demos. Unlock a one-time offline license for multi-file merging and batch EOB printing.`
+      text: `Free tier includes all 4 synthetic zero-PHI demos plus 1 real EDI file (first ${getMaxFreeClaims(cfg)} claims exported to CSV). Unlock a one-time offline license for unlimited claims, multi-file merging, and batch EOB printing.`
     }));
   }
 
@@ -619,8 +634,30 @@ function init() {
 
   dom.exportQbBtn.addEventListener('click', () => {
     if (!state.batch || state.batch.remitCount === 0) return;
-    const csv = buildQuickBooksCsv(state.batch);
+    const gate = evaluateClear835CsvExportGate({
+      checkoutEnabled: isClear835CheckoutEnabled(cfg),
+      licenseActive: state.license.active,
+      realFileCount: countRealFiles(state.files),
+      claimCount: (state.batch.allClaims || []).length,
+      maxFilesPerSession: getMaxFreeFiles(cfg),
+      maxClaimsPerExport: getMaxFreeClaims(cfg),
+      exportKind: 'quickbooks_csv'
+    });
+    if (!gate.allowed) {
+      state.gateNotice = gate.message;
+      renderModals();
+      openModal(dom.pricingModal);
+      return;
+    }
+    const csv = buildQuickBooksCsv(state.batch, {
+      maxClaims: gate.truncated ? gate.maxExportClaims : null
+    });
     downloadTextBlob(csv, 'clear835-quickbooks-reconciliation.csv', 'text/csv;charset=utf-8');
+    if (gate.truncated) {
+      state.gateNotice = gate.message;
+      renderModals();
+      openModal(dom.pricingModal);
+    }
   });
 
   dom.exportDenialsBtn.addEventListener('click', () => {
@@ -629,8 +666,31 @@ function init() {
       includeCo45: state.includeCo45,
       actionableOnly: state.actionableOnly
     });
-    const csv = buildDenialsCsv(rows);
+    const distinctClaims = new Set(rows.map((r) => `${r.fileName || ''}|${r.claimControl || ''}`)).size;
+    const gate = evaluateClear835CsvExportGate({
+      checkoutEnabled: isClear835CheckoutEnabled(cfg),
+      licenseActive: state.license.active,
+      realFileCount: countRealFiles(state.files),
+      claimCount: distinctClaims,
+      maxFilesPerSession: getMaxFreeFiles(cfg),
+      maxClaimsPerExport: getMaxFreeClaims(cfg),
+      exportKind: 'denials_csv'
+    });
+    if (!gate.allowed) {
+      state.gateNotice = gate.message;
+      renderModals();
+      openModal(dom.pricingModal);
+      return;
+    }
+    const csv = buildDenialsCsv(rows, {
+      maxClaims: gate.truncated ? gate.maxExportClaims : null
+    });
     downloadTextBlob(csv, 'clear835-denials-appeal-queue.csv', 'text/csv;charset=utf-8');
+    if (gate.truncated) {
+      state.gateNotice = gate.message;
+      renderModals();
+      openModal(dom.pricingModal);
+    }
   });
 
   dom.printBatchBtn.addEventListener('click', () => triggerPrint(null));
@@ -642,6 +702,14 @@ function init() {
 
   dom.offlineProofBtn.addEventListener('click', () => { renderModals(); openModal(dom.offlineModal); });
   dom.pricingBtn.addEventListener('click', () => { state.gateNotice = ''; renderModals(); openModal(dom.pricingModal); });
+  const inlineUnlockBtn = document.getElementById('inlineUnlockModalBtn');
+  if (inlineUnlockBtn) {
+    inlineUnlockBtn.addEventListener('click', () => {
+      state.gateNotice = '';
+      renderModals();
+      openModal(dom.pricingModal);
+    });
+  }
 
   for (const modal of [dom.offlineModal, dom.pricingModal]) {
     modal.addEventListener('click', (e) => {

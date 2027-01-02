@@ -59,7 +59,7 @@ function sumClaimBucketCents(claim) {
  * QuickBooks-ready EFT reconciliation CSV.
  * Summing the "Net EFT Impact (USD)" column equals the exact BPR02 EFT deposit.
  */
-export function buildQuickBooksCsv(batch) {
+export function buildQuickBooksCsv(batch, { maxClaims = null } = {}) {
   const headers = [
     'Effective Date',
     'EFT / Check Trace',
@@ -77,8 +77,11 @@ export function buildQuickBooksCsv(batch) {
     'Source File'
   ];
   const lines = [toCsvLine(headers)];
+  const allClaims = batch.allClaims || [];
+  const cap = Number.isInteger(maxClaims) && maxClaims > 0 ? maxClaims : null;
+  const exportClaims = cap !== null && allClaims.length > cap ? allClaims.slice(0, cap) : allClaims;
 
-  for (const clm of batch.allClaims || []) {
+  for (const clm of exportClaims) {
     const { co45Cents, otherAdjCents, codes } = sumClaimBucketCents(clm);
     const statusText = CLAIM_STATUS_CODES[clm.statusCode] || `Status ${clm.statusCode || '—'}`;
     lines.push(toCsvLine([
@@ -118,13 +121,33 @@ export function buildQuickBooksCsv(batch) {
     ]));
   }
 
+  if (cap !== null && allClaims.length > cap) {
+    const omitted = allClaims.length - cap;
+    lines.push(toCsvLine([
+      '',
+      '',
+      '',
+      'FREE_TIER_LIMIT',
+      `CLAIMS_${cap + 1}_PLUS_LOCKED`,
+      `${omitted} more real claim(s) omitted`,
+      `Unlock full QuickBooks CSV & multi-file batch export — $19.90 once at https://clear835.deepfundai.com/`,
+      { v: '0.00', numeric: true },
+      { v: '0.00', numeric: true },
+      { v: '0.00', numeric: true },
+      { v: '0.00', numeric: true },
+      { v: '0.00', numeric: true },
+      `Free tier exports first ${cap} claims per real file`,
+      ''
+    ]));
+  }
+
   return `${UTF8_BOM}${lines.join('\r\n')}\r\n`;
 }
 
 /**
  * Actionable Denials Appeal Queue CSV (respects CO-45 filter selection).
  */
-export function buildDenialsCsv(filteredRows) {
+export function buildDenialsCsv(filteredRows, { maxClaims = null } = {}) {
   const headers = [
     'Claim Control #',
     'Payer Claim #',
@@ -141,8 +164,28 @@ export function buildDenialsCsv(filteredRows) {
     'Source File'
   ];
   const lines = [toCsvLine(headers)];
+  const rows = filteredRows || [];
+  const cap = Number.isInteger(maxClaims) && maxClaims > 0 ? maxClaims : null;
+  const allowedClaimIds = new Set();
+  const omittedClaimIds = new Set();
+  const exportRows = [];
 
-  for (const row of filteredRows || []) {
+  for (const row of rows) {
+    if (cap !== null) {
+      const key = `${row.fileName || ''}|${row.claimControl || ''}`;
+      if (!allowedClaimIds.has(key)) {
+        if (allowedClaimIds.size < cap) {
+          allowedClaimIds.add(key);
+        } else {
+          omittedClaimIds.add(key);
+          continue;
+        }
+      }
+    }
+    exportRows.push(row);
+  }
+
+  for (const row of exportRows) {
     lines.push(toCsvLine([
       row.claimControl,
       row.payerClaimControl || '—',
@@ -157,6 +200,24 @@ export function buildDenialsCsv(filteredRows) {
       row.rarcText || '—',
       row.recommendedAction,
       row.fileName
+    ]));
+  }
+
+  if (cap !== null && omittedClaimIds.size > 0) {
+    lines.push(toCsvLine([
+      'FREE_TIER_LIMIT',
+      `CLAIMS_${cap + 1}_PLUS_LOCKED`,
+      `${omittedClaimIds.size} more real claim(s) omitted`,
+      '',
+      '',
+      '',
+      '',
+      { v: '0.00', numeric: true },
+      'Upgrade Required',
+      `Unlock full Denials Appeal CSV & multi-file batch export — $19.90 once`,
+      '',
+      'Visit https://clear835.deepfundai.com/ for a one-time offline license',
+      ''
     ]));
   }
 

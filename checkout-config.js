@@ -9,6 +9,7 @@ window.CLEAR835_CHECKOUT_CONFIG = Object.freeze({
   checkoutEnabled: true,
   freeTier: {
     maxFilesPerSession: 1,
+    maxClaimsPerExport: 5,
     allowFullReconciliationPreview: true,
     allowSyntheticSamples: true,
     allowCsvExportInFreePreview: true
