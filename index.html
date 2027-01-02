@@ -89,6 +89,7 @@
           </div>
           <span id="exportMeta" class="export-meta">UTF-8 BOM · Formula-Injection Protected (= + - @ escaped)</span>
         </div>
+        <div id="clear835ValueBarExport" class="value-bar" hidden></div>
       </section>
 
       <section id="workbenchSection" class="workbench-section">
@@ -103,6 +104,28 @@
         <div id="panelDenials" class="tab-panel" role="tabpanel" hidden></div>
         <div id="panelClaims" class="tab-panel" role="tabpanel" hidden></div>
         <div id="panelCodes" class="tab-panel" role="tabpanel" hidden></div>
+      </section>
+
+      <section id="buyerFaq" class="faq-section" aria-label="HIPAA and Licensing FAQ">
+        <h2 class="faq-heading">HIPAA Privacy &amp; One-Time Licensing FAQ</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Why does Clear835 require zero uploads and no HIPAA BAA?</summary>
+            <p>Clear835 is a generic client-side X12 format parser locked with <code>CSP connect-src 'none'</code> in both HTTP headers and HTML meta. Your browser blocks all outbound <code>fetch</code>, <code>XHR</code>, <code>WebSocket</code>, and <code>sendBeacon</code> traffic. Because no PHI ever touches our servers, we never receive, store, or transmit Protected Health Information and do not act as a HIPAA Business Associate.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does 3-step offline activation at activate.deepfundai.com work?</summary>
+            <p>1) Complete a one-time Creem checkout ($19.90 Solo Biller or $29.00 Clinic Team). 2) Exchange your Creem license key once at <code>activate.deepfundai.com/?app=clear835</code> to mint a signed ECDSA P-256 <code>V1</code> offline token. 3) Click the returned <code>#unlock=</code> link or paste the <code>V1</code> code into Pricing &rarr; Unlock Offline. Multi-file merging and batch EOB printing then work completely offline.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is the difference between Solo Biller ($19.90) and Clinic Team ($29.00)?</summary>
+            <p>Both are one-time lifetime offline licenses (vs. $228&ndash;$240/yr recurring web subscriptions) unlocking unlimited real <code>.835/.837</code> multi-file merging and batch printable EOB sheets. Solo Biller ($19.90 once) covers an independent biller workstation; Clinic Team ($29.00 once) covers multi-seat offline desktop workflows across a clinic billing team.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is the 14-day refund policy?</summary>
+            <p>Every purchase includes a 14-day full refund guarantee. If Clear835 does not reconcile your clinic's X12 835 remittances cleanly, email <a href="mailto:support@deepfundai.com">support@deepfundai.com</a> within 14 days with your order receipt for a full refund (see <a href="./legal.html">Privacy, Terms &amp; 14-Day Refunds</a>).</p>
+          </details>
+        </div>
       </section>
 
       <nav class="guides-strip" aria-label="Offline X12 835 Guides and Tools">

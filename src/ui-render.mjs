@@ -201,7 +201,12 @@ export function renderDenialsPanelHtml(triage, filteredRows, { includeCo45, acti
         <span class="pill pill-pr">Patient Resp: ${esc(formatUsd(s.patientRespTotalCents))}</span>
         <span class="pill pill-co45">CO-45: ${esc(formatUsd(s.co45TotalCents))}</span>
       </div>
+      <div class="triage-actions">
+        <button id="copyAppealChecklistBtn" class="btn-secondary" type="button">Copy Redacted Appeal Checklist</button>
+        <span id="copyAppealStatus" class="sub-note" role="status" aria-live="polite">Zero-PHI summary grouped by CARC/RARC</span>
+      </div>
     </div>
+    <div id="clear835ValueBarDenials" class="value-bar" hidden></div>
     <div class="table-scroll">
       <table class="data-table table-denials">
         <thead>

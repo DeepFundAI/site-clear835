@@ -3,6 +3,8 @@
 import { parseX12File } from './x12-parser.mjs';
 import { reconcileBatch } from './reconcile.mjs';
 import { buildTriageQueue, filterTriageRows } from './triage.mjs';
+import { buildRedactedAppealChecklist } from './appeal-checklist.mjs';
+import { formatUsd } from './cents.mjs';
 import { buildQuickBooksCsv, buildDenialsCsv } from './exporters.mjs';
 import { SYNTHETIC_SAMPLES } from './samples.mjs';
 import { searchCodeDirectory } from './carc-rarc.mjs';
@@ -27,7 +29,7 @@ import {
 } from './license-gate.mjs';
 
 const cfg = window.CLEAR835_CHECKOUT_CONFIG || {
-  launchPhase: 'free_preview',
+  launchPhase: 'free_tier',
   supportEmail: 'support@deepfundai.com',
   checkoutEnabled: false,
   freeTier: { maxFilesPerSession: 1 },
@@ -106,6 +108,7 @@ const dom = {
   exportQbBtn: document.getElementById('exportQbBtn'),
   exportDenialsBtn: document.getElementById('exportDenialsBtn'),
   printBatchBtn: document.getElementById('printBatchBtn'),
+  valueBarExport: document.getElementById('clear835ValueBarExport'),
   offlineProofBtn: document.getElementById('offlineProofBtn'),
   pricingBtn: document.getElementById('pricingBtn'),
   offlineModal: document.getElementById('offlineModal'),
@@ -126,6 +129,86 @@ function downloadTextBlob(content, fileName, mime) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+async function copyTextSafe(text) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    await navigator.clipboard.writeText(text);
+    return true;
+  }
+  const ta = makeEl('textarea', { className: 'sr-only', readonly: 'readonly', text });
+  document.body.appendChild(ta);
+  ta.select();
+  const ok = typeof document.execCommand === 'function' ? document.execCommand('copy') : false;
+  ta.remove();
+  return Boolean(ok);
+}
+
+function renderValueBarNode(node, headline, detail) {
+  if (!node) return;
+  const checkoutOn = isClear835CheckoutEnabled(cfg);
+  if (!checkoutOn || state.license.active) {
+    node.hidden = true;
+    while (node.firstChild) node.removeChild(node.firstChild);
+    return;
+  }
+  const pricing = cfg.plannedLifetimePricing || {};
+  const soloHref = buildAttributedCheckoutUrl(pricing.soloCheckoutUrl, state.attribution);
+  const clinicHref = buildAttributedCheckoutUrl(pricing.clinicCheckoutUrl, state.attribution);
+  if (!soloHref && !clinicHref) {
+    node.hidden = true;
+    while (node.firstChild) node.removeChild(node.firstChild);
+    return;
+  }
+  while (node.firstChild) node.removeChild(node.firstChild);
+  node.hidden = false;
+  const actions = [];
+  if (soloHref) {
+    actions.push(makeEl('a', {
+      className: 'btn-primary',
+      href: soloHref,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+      text: `Unlock Solo · ${formatPriceUsd(pricing.soloLifetimeUsd)} once`
+    }));
+  }
+  if (clinicHref) {
+    actions.push(makeEl('a', {
+      className: 'btn-secondary',
+      href: clinicHref,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+      text: `Clinic Team · ${formatPriceUsd(pricing.clinicLifetimeUsd)} once`
+    }));
+  }
+  node.appendChild(makeEl('div', { className: 'value-bar-copy' }, [
+    makeEl('strong', { text: headline }),
+    makeEl('span', { text: detail })
+  ]));
+  node.appendChild(makeEl('div', { className: 'value-bar-actions' }, actions));
+}
+
+function renderValueBars() {
+  if (!state.batch || !state.triage || state.batch.remitCount === 0) {
+    renderValueBarNode(dom.valueBarExport, '', '');
+    return;
+  }
+  const s = state.triage.stats;
+  const t = state.batch.totals;
+  const reconNote = t.matched
+    ? `BPR02 reconciled to the cent ($0.00 variance)`
+    : `BPR02 variance flagged (${formatUsd(t.varianceCents)})`;
+  const detail = 'One-time offline license (vs. $228–$240/yr subscriptions) · Unlimited multi-file merging & batch EOB printing · 14-day full refund · 3-step unlock at activate.deepfundai.com.';
+  const exportHeadline = s.actionableCount > 0
+    ? `${reconNote} · Caught ${s.actionableCount} recoverable denial(s) worth ${formatUsd(s.actionableTotalCents)} locally in RAM.`
+    : `${reconNote} across ${t.claimCount} claim(s) locally in RAM — unlock unlimited multi-file merging & batch EOB printing.`;
+  renderValueBarNode(dom.valueBarExport, exportHeadline, detail);
+
+  const denialsBar = document.getElementById('clear835ValueBarDenials');
+  const denialsHeadline = s.actionableCount > 0
+    ? `${s.actionableCount} actionable denial(s) totaling ${formatUsd(s.actionableTotalCents)} surfaced (CO-45 write-offs filtered out) — unlock multi-ERA merging & batch EOBs.`
+    : `0 actionable denials in current remittance (${s.co45Count} CO-45 write-offs filtered) — unlock unlimited real multi-file ERA batches.`;
+  renderValueBarNode(denialsBar, denialsHeadline, detail);
 }
 
 function recomputeAndRender() {
@@ -188,6 +271,20 @@ function recomputeAndRender() {
       recomputeAndRender();
     });
   }
+  const copyAppealBtn = document.getElementById('copyAppealChecklistBtn');
+  if (copyAppealBtn) {
+    copyAppealBtn.addEventListener('click', async () => {
+      const checklist = buildRedactedAppealChecklist(state.triage, state.batch);
+      const statusEl = document.getElementById('copyAppealStatus');
+      try {
+        await copyTextSafe(checklist);
+        if (statusEl) statusEl.textContent = 'Copied zero-PHI appeal checklist (0 patient names / 0 IDs / 0 claim #s).';
+      } catch {
+        if (statusEl) statusEl.textContent = 'Clipboard permission blocked; focus the window and retry.';
+      }
+    });
+  }
+  renderValueBars();
 }
 
 function renderCodePanel() {
@@ -276,11 +373,11 @@ function renderPricingModalBody() {
 
   if (!checkoutOn && !state.license.active) {
     body.appendChild(makeEl('p', {}, [
-      makeEl('strong', { text: 'Clear835 Free Preview ($0): ' }),
+      makeEl('strong', { text: 'Clear835 Free Tier ($0): ' }),
       'Full offline X12 835/837 reconciliation, PLB/EFT verification, CARC/RARC denial triage, and QuickBooks CSV exports are open now inside your browser.'
     ]));
     body.appendChild(makeEl('div', { className: 'plan-box is-featured' }, [
-      makeEl('strong', { text: 'Free Preview — Active Now' }),
+      makeEl('strong', { text: 'Free Tier — Active Now' }),
       makeEl('div', { className: 'plan-price', text: '$0' }),
       makeEl('span', { className: 'sub-note', text: '100% browser-local · No account · No payment required' }),
       makeEl('ul', { className: 'plan-list' }, [
@@ -289,8 +386,8 @@ function renderPricingModalBody() {
         makeEl('li', { text: 'CARC/RARC denial triage, QuickBooks CSV & clean printable EOBs' })
       ])
     ]));
-    body.appendChild(makeEl('button', { className: 'btn-primary', 'data-close': 'pricingModal', type: 'button', text: 'Continue in Free Preview ($0)' }));
-    body.appendChild(makeEl('p', { className: 'sub-note', text: `Paid checkout is disabled during Free Preview — zero payment links or charges apply. Support: ${cfg.supportEmail}` }));
+    body.appendChild(makeEl('button', { className: 'btn-primary', 'data-close': 'pricingModal', type: 'button', text: 'Continue in Free Tier ($0)' }));
+    body.appendChild(makeEl('p', { className: 'sub-note', text: `Paid checkout is currently disabled — zero payment links or charges apply. Support: ${cfg.supportEmail}` }));
     return;
   }
 
@@ -377,6 +474,7 @@ function renderPricingModalBody() {
     state.gateNotice = '';
     if (dom.pricingBtn) dom.pricingBtn.textContent = 'Licensed · Offline';
     renderPricingModalBody();
+    renderValueBars();
   });
 
   const barChildren = [unlockInput, unlockBtn];
@@ -397,6 +495,7 @@ function renderPricingModalBody() {
       state.license = { active: false, payload: null, reason: 'cleared' };
       if (dom.pricingBtn) dom.pricingBtn.textContent = 'Pricing · From $19.90';
       renderPricingModalBody();
+      renderValueBars();
     });
     barChildren.push(removeBtn);
   }
@@ -450,6 +549,7 @@ async function initOfflineLicense() {
       state.license = { active: true, payload: fromHash.payload, reason: 'ok' };
       state.gateNotice = '';
       if (dom.pricingBtn) dom.pricingBtn.textContent = 'Licensed · Offline';
+      renderValueBars();
       return;
     }
     state.gateNotice = `Offline unlock link was rejected (${fromHash.reason}).`;
@@ -461,6 +561,7 @@ async function initOfflineLicense() {
   if (stored.active && dom.pricingBtn) {
     dom.pricingBtn.textContent = 'Licensed · Offline';
   }
+  renderValueBars();
 }
 
 function init() {
