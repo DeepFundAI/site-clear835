@@ -395,7 +395,7 @@ function renderPricingModalBody() {
     removeBtn.addEventListener('click', () => {
       clearStoredLicenseToken(getLicenseOpts().storageKey);
       state.license = { active: false, payload: null, reason: 'cleared' };
-      if (dom.pricingBtn) dom.pricingBtn.textContent = 'Free Preview · $0';
+      if (dom.pricingBtn) dom.pricingBtn.textContent = 'Pricing · From $19.90';
       renderPricingModalBody();
     });
     barChildren.push(removeBtn);
